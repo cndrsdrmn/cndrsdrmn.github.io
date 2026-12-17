@@ -10,6 +10,16 @@ layout: default
 </header>
 
 <section class="hero wrap">
+  <div class="strips" aria-hidden="true">
+    <div class="strips-layer" data-parallax="0.18">
+      <span class="s v" style="right: 22%"></span>
+      <span class="s v" style="right: 6%"></span>
+      <span class="s h" style="top: 120px; left: 58%"></span>
+      <span class="s h" style="top: 470px; left: 54%"></span>
+      <span class="s x" style="top: 120px; right: 22%"></span>
+      <span class="s x" style="top: 470px; right: 6%"></span>
+    </div>
+  </div>
   <h1 class="hero__name">{{ a.name }}</h1>
   <p class="hero__what">
     <span class="sr">Backend developer working with Go microservices, Laravel APIs, payment integrations, event-driven systems and AI-assisted development.</span>
@@ -160,6 +170,34 @@ layout: default
   </div>
 </footer>
 <script>
+  // Scroll parallax for every element with a data-parallax speed (same rules as spn.biz.id):
+  // first-screen elements rest at 0 at the top of the page and move by speed x scroll;
+  // elements further down rest at 0 when they cross the middle of the viewport.
+  (() => {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const els = [...document.querySelectorAll('[data-parallax]')];
+    if (!els.length) return;
+    const visible = new Set();
+    let frame = 0;
+    const offsetFor = (el) => {
+      const speed = parseFloat(el.dataset.parallax) || 0;
+      const box = (el.parentElement || el).getBoundingClientRect();
+      const first = box.top + scrollY < innerHeight;
+      const distance = first ? -scrollY : box.top + box.height / 2 - innerHeight / 2;
+      return distance * speed;
+    };
+    const measure = () => { frame = 0; for (const el of visible) el.style.setProperty('--parallax-y', offsetFor(el).toFixed(1) + 'px'); };
+    const schedule = () => { if (!frame && !reduced.matches) frame = requestAnimationFrame(measure); };
+    if (!reduced.matches) for (const el of els) el.style.setProperty('--parallax-y', offsetFor(el).toFixed(1) + 'px');
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) e.isIntersecting ? visible.add(e.target) : visible.delete(e.target);
+      schedule();
+    }, { rootMargin: '25% 0px' });
+    els.forEach((el) => io.observe(el));
+    addEventListener('scroll', schedule, { passive: true });
+    addEventListener('resize', schedule, { passive: true });
+    reduced.addEventListener('change', () => reduced.matches ? els.forEach((el) => el.style.removeProperty('--parallax-y')) : schedule());
+  })();
   (() => {
     const el = document.querySelector('.rot');
     if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -187,8 +225,7 @@ layout: default
     // The hero name scrolls up into the header, shrinking to the header's size on the way,
     // then hands over to the header's own link for the last stretch.
     document.documentElement.classList.add('morph');
-    const hero = document.querySelector('.hero');
-    let dist = 1, range = 1, scaleTo = 1, dx = 0, heroH = 1, ticking = false;
+    let dist = 1, range = 1, scaleTo = 1, dx = 0, ticking = false;
     const clamp = (v) => Math.min(1, Math.max(0, v));
     const update = () => {
       ticking = false;
@@ -200,9 +237,6 @@ layout: default
       name.style.opacity = String(1 - fade);
       brand.style.opacity = String(fade);
       top.style.setProperty('--p', p.toFixed(3));
-      const sy = Math.min(scrollY, heroH);
-      hero.style.setProperty('--sy', sy.toFixed(1));
-      hero.style.setProperty('--hp', (sy / heroH).toFixed(3));
       setBrand(p >= 1);
     };
     const measure = () => {
@@ -213,7 +247,6 @@ layout: default
       range = innerWidth < 640 ? dist * 1.15 : Math.max(dist * 1.8, 220);
       scaleTo = parseFloat(getComputedStyle(brand).fontSize) / parseFloat(getComputedStyle(name).fontSize);
       dx = br.left - nr.left;
-      heroH = Math.max(1, hero.offsetHeight);
       update();
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });

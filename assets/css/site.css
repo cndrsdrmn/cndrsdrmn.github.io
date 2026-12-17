@@ -30,13 +30,6 @@ a { color: inherit; }
 .morph .top { transition: none; background: rgb(15 23 41 / calc(var(--p, 0) * .86)); border-bottom-color: rgb(42 56 88 / var(--p, 0)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .morph .brand { transition: none; transform: none; visibility: visible; }
 .morph .brand[aria-hidden] { pointer-events: none; }
-/* Hero parallax (JS sets --sy, the scroll inside the hero): lower layers lag more and fade, so the hero comes apart in depth as it leaves */
-@media (min-width: 40.01rem) {
-  .morph .hero__what, .morph .hero__row, .morph .track { will-change: transform, opacity; }
-  .morph .hero__what { transform: translate3d(0, calc(var(--sy, 0) * .12px), 0); }
-  .morph .hero__row { transform: translate3d(0, calc(var(--sy, 0) * .22px), 0); opacity: calc(1 - var(--hp, 0) * 1.1); }
-  .morph .track { transform: translate3d(0, calc(var(--sy, 0) * .24px), 0); opacity: calc(1 - var(--hp, 0) * 1.5); }
-}
 .morph .hero__name { position: relative; z-index: 30; transform-origin: 0 0; will-change: transform, opacity; }
 html { scroll-padding-top: 4.5rem; }
 .top nav { display: flex; gap: 1.5rem; align-items: center; }
@@ -194,3 +187,31 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0
 .certview__verify { display: inline-block; margin-top: 1rem; padding: .55rem 1rem; border-radius: 999px; background: var(--cyan); color: var(--bg); font-weight: 700; text-decoration: none; }
 .certview__verify:hover { filter: brightness(1.1); }
 @media (prefers-reduced-motion: no-preference) { .certview[open] { animation: certview-in .18s ease-out; } @keyframes certview-in { from { opacity: 0; transform: translateY(.5rem) scale(.98); } } }
+
+/* Parallax, as on spn.biz.id: data-parallax holds a speed and the script writes --parallax-y. */
+[data-parallax] { transform: translate3d(0, var(--parallax-y, 0px), 0); will-change: transform; }
+/* Strips behind the hero (wide screens). They drift slower than the page for depth. */
+.hero { position: relative; }
+.hero > :not(.strips) { position: relative; z-index: 1; }
+.strips { display: none; position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.strips-layer { position: absolute; inset: -80px 0; }
+.strips .s { position: absolute; }
+.strips .v { top: 0; bottom: 0; width: 56px; background: #131D33; }
+.strips .h { height: 56px; right: -20px; background: var(--surface); }
+.strips .x { width: 56px; height: 56px; background: #1C2945; }
+@media (min-width: 64rem) { .strips { display: block; } }
+@media (prefers-reduced-motion: reduce) { [data-parallax] { transform: none; } }
+
+/* macOS-style scrollbar for systems that do not have one (Windows, Linux).
+   Macs keep their native auto-hiding scrollbar; .sb is set by the script in the page head.
+   Like macOS, the thumb stays hidden until the page scrolls (.is-scrolling) or the pointer is on it.
+   Only for mouse/trackpad devices: touch screens already use thin overlay bars. */
+@media (pointer: fine) {
+  html.sb::-webkit-scrollbar, html.sb ::-webkit-scrollbar { width: 12px; height: 12px; }
+  html.sb::-webkit-scrollbar-track, html.sb ::-webkit-scrollbar-track,
+  html.sb::-webkit-scrollbar-corner, html.sb ::-webkit-scrollbar-corner { background: var(--bg); }
+  html.sb::-webkit-scrollbar-thumb, html.sb ::-webkit-scrollbar-thumb { min-height: 40px; border: 3px solid transparent; border-radius: 999px; background-color: transparent; background-clip: padding-box; }
+  html.sb.is-scrolling::-webkit-scrollbar-thumb, html.sb.is-scrolling ::-webkit-scrollbar-thumb { background-color: rgb(255 255 255 / .3); }
+  html.sb::-webkit-scrollbar-thumb:hover, html.sb ::-webkit-scrollbar-thumb:hover { background-color: rgb(255 255 255 / .48); }
+  @supports not selector(::-webkit-scrollbar) { html.sb { scrollbar-width: thin; scrollbar-color: transparent var(--bg); } html.sb.is-scrolling { scrollbar-color: rgb(255 255 255 / .3) var(--bg); } }
+}
