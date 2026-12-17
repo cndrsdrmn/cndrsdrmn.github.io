@@ -1,13 +1,22 @@
-# The last row of the Stack section, labelled "<issuer> certifications" from the first entry: each badge links to its certificate.
+# The Certifications section, between Projects and Stack: each card shows the certificate's image (from HackerRank,
+# trimmed and kept in assets/img/certificates/) and opens its page on HackerRank, where anyone can verify it.
 - name: Software Engineer
   issuer: HackerRank
+  date: 15 Oct 2025
   url: https://www.hackerrank.com/certificates/527c974544ed
+  image: /assets/img/certificates/527c974544ed.jpg
 - name: REST API (Intermediate)
   issuer: HackerRank
+  date: 15 Oct 2025
   url: https://www.hackerrank.com/certificates/b4aa02e5f15c
+  image: /assets/img/certificates/b4aa02e5f15c.jpg
 - name: SQL (Advanced)
   issuer: HackerRank
+  date: 16 Oct 2025
   url: https://www.hackerrank.com/certificates/34e9a2c60faf
+  image: /assets/img/certificates/34e9a2c60faf.jpg
 - name: SQL (Intermediate)
   issuer: HackerRank
+  date: 15 Oct 2025
   url: https://www.hackerrank.com/certificates/20b13d2f155f
+  image: /assets/img/certificates/20b13d2f155f.jpg

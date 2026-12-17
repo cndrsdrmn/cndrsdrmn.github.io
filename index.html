@@ -81,11 +81,27 @@ layout: default
     </ul>
   </section>
 
+  {% if site.data.certifications %}
+  <section class="wrap block" id="certifications">
+    <h2>Certifications</h2>
+    <ul class="certs">
+      {% for c in site.data.certifications %}
+      <li>
+        <a href="{{ c.url }}" target="_blank" rel="noopener" aria-label="{{ c.name }}, {{ c.issuer }} certificate, {{ c.date }}: verify on {{ c.issuer }} (opens in a new tab)">
+          <img src="{{ c.image | relative_url }}" alt="" width="560" height="418" loading="lazy" decoding="async">
+          <span class="certs__name">{{ c.name }}</span>
+          <span class="ts">{{ c.issuer }}, {{ c.date }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
   <section class="wrap block" id="skills">
     <h2>Stack</h2>
     <dl class="stackdl">
       {% for s in site.data.skills %}<div><dt>{{ s.group }}</dt><dd><ul class="badges">{% for i in s.items %}<li>{{ i }}</li>{% endfor %}</ul></dd></div>{% endfor %}
-      {% if site.data.certifications %}<div><dt>{{ site.data.certifications[0].issuer }} certifications</dt><dd><ul class="badges">{% for c in site.data.certifications %}<li><a href="{{ c.url }}" rel="noopener" aria-label="{{ c.name }}, {{ c.issuer }} certificate">{{ c.name }}</a></li>{% endfor %}</ul></dd></div>{% endif %}
     </dl>
   </section>
 </main>

@@ -25,7 +25,7 @@
 The site a recruiter or hiring manager lands on from my CV, LinkedIn or GitHub: who I am, where I have worked, what I
 build, and how to reach me, on one page.
 
-- **One page, in order of what a reader asks**: who I am, experience, projects, stack, then contact.
+- **One page, in order of what a reader asks**: who I am, experience, projects, certifications, stack, then contact.
 - **Content in data files**: experience, projects and skills are YAML, so updating the CV never means editing HTML.
 - **A real contact form**: messages arrive in my inbox, with a spam check that most visitors never see.
 - **CV download**: a two-page, ATS-friendly PDF that follows the site.
@@ -56,6 +56,7 @@ Most changes are in data files, not HTML:
 | Experience | `_data/experience.yml` |
 | Projects, the featured one and the rest | `_data/projects.yml` |
 | Stack, one row of badges per group | `_data/skills.yml` |
+| Certifications, each card's image in `assets/img/certificates/` | `_data/certifications.yml` |
 | CV download | `assets/files/Candra_Sudirman_CV.pdf` |
 | Page structure and script | `index.html`, `_layouts/default.html` |
 | Styles | `assets/css/site.css` |

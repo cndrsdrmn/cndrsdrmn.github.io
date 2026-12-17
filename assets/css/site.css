@@ -169,5 +169,10 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0
 .edu b { color: var(--text); }
 .edu .ts { margin-left: .5rem; }
 @media (min-width: 70rem) { .grid > li:last-child:nth-child(3n+2) { grid-column: span 2; } }
-.badges a { display: block; margin: -.3rem -.7rem; padding: .3rem .7rem; border-radius: 999px; color: var(--cyan); text-decoration: none; }
-.badges a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.certs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+.certs a { display: flex; flex-direction: column; gap: .35rem; height: 100%; padding: .75rem .75rem 1rem; border: 1px solid var(--edge); border-radius: .75rem; color: var(--text); text-decoration: none; transition: border-color .2s; }
+.certs a:hover { border-color: var(--cyan); }
+.certs img { display: block; width: 100%; height: auto; border-radius: .4rem; margin-bottom: .5rem; }
+.certs__name { font-weight: 700; }
+.certs a:hover .certs__name { color: var(--cyan); }
+@media (max-width: 40rem) { .certs { grid-template-columns: 1fr 1fr; gap: .75rem; } .certs a { padding: .5rem .5rem .75rem; font-size: .9rem; } .certs .ts { font-size: .74rem; } }
