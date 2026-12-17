@@ -85,6 +85,7 @@ layout: default
     <h2>Stack</h2>
     <dl class="stackdl">
       {% for s in site.data.skills %}<div><dt>{{ s.group }}</dt><dd><ul class="badges">{% for i in s.items %}<li>{{ i }}</li>{% endfor %}</ul></dd></div>{% endfor %}
+      {% if site.data.certifications %}<div><dt>{{ site.data.certifications[0].issuer }} certifications</dt><dd><ul class="badges">{% for c in site.data.certifications %}<li><a href="{{ c.url }}" rel="noopener" aria-label="{{ c.name }}, {{ c.issuer }} certificate">{{ c.name }}</a></li>{% endfor %}</ul></dd></div>{% endif %}
     </dl>
   </section>
 </main>

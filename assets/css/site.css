@@ -169,3 +169,5 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0
 .edu b { color: var(--text); }
 .edu .ts { margin-left: .5rem; }
 @media (min-width: 70rem) { .grid > li:last-child:nth-child(3n+2) { grid-column: span 2; } }
+.badges a { display: block; margin: -.3rem -.7rem; padding: .3rem .7rem; border-radius: 999px; color: var(--cyan); text-decoration: none; }
+.badges a:hover { text-decoration: underline; text-underline-offset: 3px; }

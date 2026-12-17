@@ -1,0 +1,13 @@
+# The last row of the Stack section, labelled "<issuer> certifications" from the first entry: each badge links to its certificate.
+- name: Software Engineer
+  issuer: HackerRank
+  url: https://www.hackerrank.com/certificates/527c974544ed
+- name: REST API (Intermediate)
+  issuer: HackerRank
+  url: https://www.hackerrank.com/certificates/b4aa02e5f15c
+- name: SQL (Advanced)
+  issuer: HackerRank
+  url: https://www.hackerrank.com/certificates/34e9a2c60faf
+- name: SQL (Intermediate)
+  issuer: HackerRank
+  url: https://www.hackerrank.com/certificates/20b13d2f155f
