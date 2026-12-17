@@ -17,9 +17,9 @@
   start: May 2024
   end: Oct 2025
   points:
-    - Delivered backend work for international and local clients in Laravel and Go, from bug triage on legacy systems to new API modules.
-    - Rebuilt a client's document management API from Laravel to Go (Gin), lowering response times and server load.
-    - Wrote Flockyn Spreadsheet, an open-source Go library and CLI that streams multi-million-row spreadsheets in constant memory.
+    - Delivered backend work for clients in Indonesia and abroad in Laravel and Go, from legacy bug fixes to new APIs.
+    - Rebuilt a client's document management API from Laravel to Go (Gin), making it faster and lighter on servers.
+    - Wrote and maintain Flockyn Spreadsheet, an open-source Go library and CLI that reads and writes spreadsheets with millions of rows without running out of memory.
 
 - role: Software Engineer, then Team Lead
   company: Bridgenote Asia
@@ -27,9 +27,10 @@
   start: Mar 2021
   end: Apr 2024
   points:
-    - Owned the REST API layer for accounting and inventory platforms used daily by client finance teams, and removed the failure modes behind most production incidents.
-    - Reduced average database load by about 40% with Eloquent query optimisation, eager loading and a Redis cache.
-    - Promoted to Team Lead within 18 months. Ran sprint planning and code review for 4 backend engineers, 2 QA and 1 designer, and shipped an API for a React Native app.
+    - Built and maintained the REST APIs behind accounting and inventory platforms that client finance teams used every day, and fixed the causes of most production incidents.
+    - Cut average database load by about 40% through query optimisation, rewriting slow and raw queries with Eloquent and eager loading, and adding a Redis cache.
+    - Promoted to Team Lead after 18 months, leading 4 backend engineers, 2 QA and 1 designer through sprint planning and releases, and built the API for the platform's React Native app.
+    - Led code review for every backend change before merge, checking authorization, input validation and query safety.
 
 - role: Senior PHP Developer
   company: Ako Media Asia
@@ -37,9 +38,9 @@
   start: Aug 2019
   end: Sep 2020
   points:
-    - Maintained a microservice-based e-sports news portal (Laravel, Lumen, MySQL, Docker) covering CMS, tournaments, brackets and commerce.
-    - Built the tournament leaderboard API and CMS notifications through the central notification service.
-    - Integrated Huawei Push and Firebase Cloud Messaging, reaching devices the platform could not serve before.
+    - Maintained the Laravel and Lumen microservices behind an e-sports news portal, covering the CMS, tournaments, brackets and shop (MySQL, Docker).
+    - Built the tournament leaderboard API, and CMS notifications through the shared notification service.
+    - Added Huawei Push alongside Firebase Cloud Messaging to reach Huawei phones without Google services.
 
 - role: PHP Developer
   company: Greenlab Group
@@ -47,9 +48,9 @@
   start: Oct 2017
   end: Aug 2019
   points:
-    - Migrated a legacy CodeIgniter HR platform to Laravel step by step, with no downtime and no missed payroll cycle.
+    - Migrated a legacy CodeIgniter HR platform to Laravel module by module, with no downtime or missed payroll.
     - Built compensation, bonus and promotion-tracking modules that cut HR processing time by about 60%.
-    - Moved high-traffic core APIs onto Lumen, speeding up the busiest endpoints.
+    - Moved the busiest core APIs to Lumen so they respond faster.
 
 - role: PHP Developer
   company: Smooets Technology Outsourcing
@@ -57,6 +58,6 @@
   start: Aug 2016
   end: Oct 2017
   points:
-    - Delivered REST API features for consumer credit-application systems on Laravel and PostgreSQL.
-    - Implemented role- and permission-based access control for internal data security.
-    - Fixed 50+ long-standing bugs and performance issues.
+    - Built REST API features for consumer credit-application systems in Laravel and PostgreSQL.
+    - Implemented role- and permission-based access control, so staff could only see the data their role allowed.
+    - Fixed more than 50 long-standing bugs and performance problems.
