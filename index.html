@@ -145,11 +145,18 @@ layout: default
           <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
           {% if site.contact_form.turnstile_sitekey != "" %}<div class="cf-turnstile" data-sitekey="{{ site.contact_form.turnstile_sitekey }}" data-theme="dark" data-size="flexible"></div>
           <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
+          <p class="contact__alert" role="alert" hidden></p>
           <div class="contact__send">
             <button class="btn btn--main" type="submit">Send message</button>
-            <p class="contact__status" role="status" aria-live="polite"></p>
+            <p class="contact__privacy">I only use your details to reply to this message.</p>
           </div>
         </form>
+        <div class="contact__sent" role="status" hidden>
+          <span class="contact__check" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <h3 tabindex="-1">Thank you! I've received your message.</h3>
+          <p>I'll get back to you by email.</p>
+          <button type="button" class="btn contact__again">Send another message</button>
+        </div>
       </div>
       <dl class="foot__facts">
         <div><dt>Based in</dt><dd>{{ a.location }}</dd></div>
@@ -355,46 +362,62 @@ layout: default
   (() => {
     const form = document.querySelector('form.contact');
     if (!form) return;
-    const status = form.querySelector('.contact__status');
+    // After a message goes through, the form is replaced by a "sent" panel, as on spn.biz.id;
+    // "Send another message" brings back an empty form with a fresh spam check.
+    const alert = form.querySelector('.contact__alert');
     const button = form.querySelector('button[type=submit]');
-    const say = (text, kind) => { status.textContent = text; status.dataset.kind = kind || ''; };
+    const sent = document.querySelector('.contact__sent');
+    const say = (text) => { alert.textContent = text || ''; alert.hidden = !text; };
+    sent.querySelector('.contact__again').addEventListener('click', () => {
+      sent.hidden = true;
+      form.hidden = false;
+      if (window.turnstile) turnstile.reset();
+      form.querySelector('input[name=name]').focus();
+    });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       form.classList.add('tried');
       if (!form.checkValidity()) {
-        say('Please fill in your name, a valid email and a message.', 'error');
+        say('Please fill in your name, a valid email and a message.');
         form.querySelector(':invalid').focus();
         return;
       }
       const data = Object.fromEntries(new FormData(form));
       if (data.botcheck) return;
       if (!form.dataset.endpoint || !form.dataset.sitekey) {
-        say('The form is not set up yet. Please reach me on LinkedIn instead.', 'error');
+        say('The form is not set up yet. Please reach me on LinkedIn instead.');
         return;
       }
       if (!data['cf-turnstile-response']) {
-        say('Please wait for the spam check under the message to finish, then send again.', 'error');
+        say('The security check has not finished. Wait a moment, then send again.');
         return;
       }
       button.disabled = true;
-      say('Sending…');
+      button.textContent = 'Sending…';
+      say('');
+      let ok = false;
       try {
         // Form-encoded, so the browser sends it straight away with no CORS preflight.
         const res = await fetch(form.dataset.endpoint, { method: 'POST', body: new URLSearchParams(data) });
         if (res.status === 400) throw new Error('invalid');
         if (res.status === 403) throw new Error('captcha');
         if (!res.ok) throw new Error('send');
+        ok = true;
         form.reset();
         form.classList.remove('tried');
-        say("Thanks, your message is on its way. I'll reply by email.", 'ok');
+        form.hidden = true;
+        sent.hidden = false;
+        sent.querySelector('h3').focus();
       } catch (err) {
         say({
           invalid: 'Please check your name, email and message, then send again.',
           captcha: 'The spam check did not pass. Please try again.',
-        }[err.message] || 'The message could not be sent. Please try again in a minute.', 'error');
+        }[err.message] || 'Your message was not sent. Please try again shortly, or reach me on LinkedIn.');
       } finally {
-        if (window.turnstile) turnstile.reset();
+        // A token works once: get a fresh one now after a failure, or when the form comes back after success.
+        if (!ok && window.turnstile) turnstile.reset();
         button.disabled = false;
+        button.textContent = 'Send message';
       }
     });
   })();
