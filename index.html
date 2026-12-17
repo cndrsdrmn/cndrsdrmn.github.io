@@ -32,7 +32,7 @@ layout: default
       {% if site.open_to_work %}<p class="status"><span class="dot"></span>Open to remote roles · {{ a.location }}, {{ a.timezone }}</p>{% endif %}
       <div class="actions">
         <a class="btn btn--main" href="{{ a.cv | relative_url }}" download>Download CV</a>
-        <a class="btn" href="mailto:{{ a.email }}">Email me</a>
+        <a class="btn" href="#contact">Get in touch</a>
       </div>
     </div>
   </div>
@@ -135,8 +135,7 @@ layout: default
         <p>I'm open to remote roles and always happy to hear what your team is working on. Leave a message and I'll get back to you by email.</p>
         <form class="contact" novalidate
               data-endpoint="{{ site.contact_form.endpoint }}"
-              data-sitekey="{{ site.contact_form.turnstile_sitekey }}"
-              data-mailto="{{ a.email }}">
+              data-sitekey="{{ site.contact_form.turnstile_sitekey }}">
           <div class="contact__row">
             <label class="field"><span>Name</span><input name="name" type="text" autocomplete="name" required maxlength="100"></label>
             <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>
@@ -370,11 +369,7 @@ layout: default
       const data = Object.fromEntries(new FormData(form));
       if (data.botcheck) return;
       if (!form.dataset.endpoint || !form.dataset.sitekey) {
-        // The webhook is not live yet: hand the message to the visitor's mail app.
-        const subject = `Website message from ${data.name}${data.company ? ` (${data.company})` : ''}`;
-        const body = `${data.message}\n\n${data.name}${data.company ? `, ${data.company}` : ''}\n${data.email}`;
-        location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        say('Your mail app should open with the message ready to send.', 'ok');
+        say('The form is not set up yet. Please reach me on LinkedIn instead.', 'error');
         return;
       }
       if (!data['cf-turnstile-response']) {
