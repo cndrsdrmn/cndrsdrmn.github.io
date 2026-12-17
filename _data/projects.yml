@@ -1,0 +1,48 @@
+# The featured project gets the large panel at the top of the Projects section.
+featured:
+  name: YukArisan
+  status: In development
+  summary: Keeps the books and runs the draw for arisan, Indonesia's savings groups, without holding the money.
+  points:
+    - A draw every member can check was fair.
+    - A group history that can't be rewritten after the fact.
+    - Members' personal data protected by design.
+    - Reminders so nobody misses a payment.
+  stack: [Go, Flutter, Nuxt, PostgreSQL]
+
+# Each card: name, summary, stack; optional url (the title links there), status, and links (a list of name/url).
+others:
+  - name: DevTrack
+    stack: Go, AI, Homebrew, Scoop
+    summary: Turns your Git activity into a written work log. Hooks record it, an AI writes it up, and you own the log.
+    url: https://github.com/flockyn/devtrack
+  - name: Hexyn AWS
+    stack: Go, Bubble Tea, AWS
+    summary: A terminal app that pulls the settings an ECS task uses from SSM Parameter Store into tidy .env files.
+    url: https://github.com/flockyn/hexyn-aws
+  - name: Dialed
+    stack: Claude Code, AI agents, open source
+    summary: A Claude Code plugin I use daily to take work from a tracker card to a tested, merged pull request.
+    url: https://github.com/flockyn/dialed
+  - name: Open-source contributions
+    stack: PHP, Laravel, Pest
+    summary: Merged fixes in the Pest testing framework (11k+ stars) and Laravel Modules (6k+ stars).
+    links:
+      - name: "Pest: Laravel preset fix"
+        url: https://github.com/pestphp/pest/pull/1351
+      - name: "Laravel Modules: configurable coverage paths"
+        url: https://github.com/nWidart/laravel-modules/pull/2108
+  - name: Laravel and PHP packages
+    stack: PHP, Laravel, Packagist
+    summary: Small open-source packages I publish on Packagist for everyday Laravel work.
+    links:
+      - name: Eloquent Unique Attributes
+        url: https://github.com/cndrsdrmn/eloquent-unique-attributes
+      - name: Laravel Failures
+        url: https://github.com/cndrsdrmn/laravel-failures
+      - name: Passwords (OTP reset)
+        url: https://github.com/cndrsdrmn/passwords
+      - name: Short URL
+        url: https://github.com/cndrsdrmn/short-url
+      - name: PHPFlock
+        url: https://github.com/flockyn/phpflock

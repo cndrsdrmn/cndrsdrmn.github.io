@@ -1,0 +1,43 @@
+title: Candra Sudirman
+tagline: Backend Developer, Go and PHP/Laravel
+description: >-
+  Candra Sudirman is a backend developer in Bandung, Indonesia, building APIs and services
+  in Go and PHP/Laravel since 2016. Open to remote roles (UTC+7).
+url: https://cndrsdrmn.github.io
+baseurl: ""
+lang: en
+
+author:
+  name: Candra Sudirman
+  role: Backend Developer
+  location: Bandung, Indonesia
+  timezone: UTC+7
+  email: iam.cndrsdrmn@gmail.com
+  github: cndrsdrmn
+  linkedin: cndrsdrmn
+  cv: /assets/files/Candra_Sudirman_CV.pdf
+
+# Contact form (see README). Both values are public. Until a sitekey is set, "Send message" opens the visitor's mail
+# app with the message filled in.
+contact_form:
+  # The homelab's n8n webhook. The path is not a secret: it must match CONTACT_HOOK_PATH in the homelab's n8n.env.
+  endpoint: https://hooks.spn.biz.id/contact/1dc8fa4b0ca940bd92f40bafd68a79568d8af118e85ec1d522637c5f05219d24
+  # Cloudflare Turnstile sitekey (public), from the homelab's Terraform output. While it is empty the form opens the
+  # visitor's mail app instead, so the site works before the webhook is live.
+  turnstile_sitekey: "0x4AAAAAAG0TXLnvCsfsl2Wi"
+
+# Set to false to hide the "open to remote roles" line.
+open_to_work: true
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - .playwright-mcp

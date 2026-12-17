@@ -1,0 +1,62 @@
+# Newest first. "start" and "end" are shown as written. "short", if set, replaces a long title on the hero timeline.
+- role: Backend Developer
+  company: Ako Media Asia
+  where: Remote
+  start: Nov 2025
+  end: Present
+  points:
+    - Maintain existing Go microservices and develop new ones for an enterprise client's commerce platform.
+    - Move services onto shared team libraries so they work the same way, with tests for each change.
+    - Take my services through regular releases, from testing to production, alongside the rest of the team.
+    - Scan services for security vulnerabilities (CVEs), investigate what each one affects, and fix it with dependency upgrades or code changes, verifying every fix before release.
+
+- role: Freelance Backend Developer and Open-Source Maintainer
+  short: Freelance Backend Developer
+  company: Independent
+  where: Remote clients
+  start: May 2024
+  end: Oct 2025
+  points:
+    - Delivered backend work for international and local clients in Laravel and Go, from bug triage on legacy systems to new API modules.
+    - Rebuilt a client's document management API from Laravel to Go (Gin), lowering response times and server load.
+    - Wrote Flockyn Spreadsheet, an open-source Go library and CLI that streams multi-million-row spreadsheets in constant memory.
+
+- role: Software Engineer, then Team Lead
+  company: Bridgenote Asia
+  where: Indonesia
+  start: Mar 2021
+  end: Apr 2024
+  points:
+    - Owned the REST API layer for accounting and inventory platforms used daily by client finance teams, and removed the failure modes behind most production incidents.
+    - Reduced average database load by about 40% with Eloquent query optimisation, eager loading and a Redis cache.
+    - Promoted to Team Lead within 18 months. Ran sprint planning and code review for 4 backend engineers, 2 QA and 1 designer, and shipped an API for a React Native app.
+
+- role: Senior PHP Developer
+  company: Ako Media Asia
+  where: Indonesia
+  start: Aug 2019
+  end: Sep 2020
+  points:
+    - Maintained a microservice-based e-sports news portal (Laravel, Lumen, MySQL, Docker) covering CMS, tournaments, brackets and commerce.
+    - Built the tournament leaderboard API and CMS notifications through the central notification service.
+    - Integrated Huawei Push and Firebase Cloud Messaging, reaching devices the platform could not serve before.
+
+- role: PHP Developer
+  company: Greenlab Group
+  where: Indonesia
+  start: Oct 2017
+  end: Aug 2019
+  points:
+    - Migrated a legacy CodeIgniter HR platform to Laravel step by step, with no downtime and no missed payroll cycle.
+    - Built compensation, bonus and promotion-tracking modules that cut HR processing time by about 60%.
+    - Moved high-traffic core APIs onto Lumen, speeding up the busiest endpoints.
+
+- role: PHP Developer
+  company: Smooets Technology Outsourcing
+  where: Indonesia
+  start: Aug 2016
+  end: Oct 2017
+  points:
+    - Delivered REST API features for consumer credit-application systems on Laravel and PostgreSQL.
+    - Implemented role- and permission-based access control for internal data security.
+    - Fixed 50+ long-standing bugs and performance issues.

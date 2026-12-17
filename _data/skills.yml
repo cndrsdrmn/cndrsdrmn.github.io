@@ -1,0 +1,15 @@
+# Each group is one row on the Stack section: the group name on the left, its items as badges on the right.
+- group: Languages
+  items: [Go, PHP 8, JavaScript, Python, SQL]
+- group: Frameworks
+  items: [Gin, Laravel, Lumen, CodeIgniter, Vue.js, Nuxt]
+- group: APIs and messaging
+  items: [REST, gRPC, GraphQL, NATS, Webhooks, Payment integrations]
+- group: Data
+  items: [MySQL, PostgreSQL, MongoDB, Redis, Elasticsearch, Query tuning]
+- group: Infrastructure
+  items: [Docker, AWS, GCP, Firebase, Serverless]
+- group: Practices
+  items: [Microservices, GitHub Actions, GitLab CI, SonarQube, PHPUnit, Go testing, Code review, Agile/Scrum]
+- group: AI-assisted development
+  items: [Claude Code, Gemini CLI, MCP servers, Agent skills and plugins, LLM APIs, Ollama]
