@@ -87,7 +87,7 @@ layout: default
     <ul class="certs">
       {% for c in site.data.certifications %}
       <li>
-        <a href="{{ c.url }}" target="_blank" rel="noopener" aria-label="{{ c.name }}, {{ c.issuer }} certificate, {{ c.date }}: verify on {{ c.issuer }} (opens in a new tab)">
+        <a href="{{ c.url }}" target="_blank" rel="noopener" class="certs__open" aria-haspopup="dialog" data-full="{{ c.image_full | relative_url }}" data-name="{{ c.name }}" data-meta="{{ c.issuer }}, {{ c.date }}" aria-label="{{ c.name }}, {{ c.issuer }} certificate, {{ c.date }}: view it">
           <img src="{{ c.image | relative_url }}" alt="" width="560" height="418" loading="lazy" decoding="async">
           <span class="certs__name">{{ c.name }}</span>
           <span class="ts">{{ c.issuer }}, {{ c.date }}</span>
@@ -95,6 +95,17 @@ layout: default
       </li>
       {% endfor %}
     </ul>
+    <dialog class="certview" aria-labelledby="certview-title">
+      <div class="certview__head">
+        <div>
+          <h3 id="certview-title"></h3>
+          <p class="ts"></p>
+        </div>
+        <button type="button" class="certview__close" aria-label="Close">&times;</button>
+      </div>
+      <img src="" alt="" width="804" height="600">
+      <a class="certview__verify" href="" target="_blank" rel="noopener">Verify on HackerRank</a>
+    </dialog>
   </section>
   {% endif %}
 
@@ -211,6 +222,27 @@ layout: default
       const tick = () => { t.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' }).format(new Date()); };
       tick(); setInterval(tick, 30000);
     }
+  })();
+  (() => {
+    // A certificate card opens a larger view of it; without JavaScript, or with a modifier key, the card's link goes
+    // to the certificate's page on HackerRank instead.
+    const view = document.querySelector('.certview');
+    if (!view || !view.showModal) return;
+    const img = view.querySelector('img');
+    const verify = view.querySelector('.certview__verify');
+    document.querySelectorAll('.certs__open').forEach((a) => a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      view.querySelector('h3').textContent = a.dataset.name;
+      view.querySelector('.ts').textContent = a.dataset.meta;
+      img.src = a.dataset.full;
+      img.alt = `${a.dataset.name} certificate, ${a.dataset.meta}`;
+      verify.href = a.href;
+      verify.setAttribute('aria-label', `Verify ${a.dataset.name} on HackerRank (opens in a new tab)`);
+      view.showModal();
+    }));
+    view.querySelector('.certview__close').addEventListener('click', () => view.close());
+    view.addEventListener('click', (e) => { if (e.target === view) view.close(); });
   })();
   (() => {
     const form = document.querySelector('form.contact');

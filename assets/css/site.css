@@ -176,3 +176,13 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0
 .certs__name { font-weight: 700; }
 .certs a:hover .certs__name { color: var(--cyan); }
 @media (max-width: 40rem) { .certs { grid-template-columns: 1fr 1fr; gap: .75rem; } .certs a { padding: .5rem .5rem .75rem; font-size: .9rem; } .certs .ts { font-size: .74rem; } }
+.certview { width: min(52rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 1.25rem; border: 1px solid var(--edge); border-radius: .9rem; background: var(--surface); color: var(--text); }
+.certview::backdrop { background: rgb(8 12 24 / .8); }
+.certview__head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; margin-bottom: 1rem; }
+.certview h3 { font-size: 1.25rem; }
+.certview__close { flex: none; width: 2.25rem; height: 2.25rem; border: 1px solid var(--edge); border-radius: 999px; background: none; color: var(--text); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.certview__close:hover { border-color: var(--cyan); color: var(--cyan); }
+.certview img { display: block; width: 100%; height: auto; border-radius: .5rem; }
+.certview__verify { display: inline-block; margin-top: 1rem; padding: .55rem 1rem; border-radius: 999px; background: var(--cyan); color: var(--bg); font-weight: 700; text-decoration: none; }
+.certview__verify:hover { filter: brightness(1.1); }
+@media (prefers-reduced-motion: no-preference) { .certview[open] { animation: certview-in .18s ease-out; } @keyframes certview-in { from { opacity: 0; transform: translateY(.5rem) scale(.98); } } }

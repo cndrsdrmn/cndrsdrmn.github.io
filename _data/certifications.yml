@@ -1,22 +1,27 @@
 # The Certifications section, between Projects and Stack: each card shows the certificate's image (from HackerRank,
-# trimmed and kept in assets/img/certificates/) and opens its page on HackerRank, where anyone can verify it.
+# trimmed and kept in assets/img/certificates/, `image` for the card, `image_full` for the larger view) and opens
+# that larger view, with a link to the certificate's page on HackerRank, where anyone can verify it.
 - name: Software Engineer
   issuer: HackerRank
   date: 15 Oct 2025
   url: https://www.hackerrank.com/certificates/527c974544ed
   image: /assets/img/certificates/527c974544ed.jpg
+  image_full: /assets/img/certificates/527c974544ed-full.jpg
 - name: REST API (Intermediate)
   issuer: HackerRank
   date: 15 Oct 2025
   url: https://www.hackerrank.com/certificates/b4aa02e5f15c
   image: /assets/img/certificates/b4aa02e5f15c.jpg
+  image_full: /assets/img/certificates/b4aa02e5f15c-full.jpg
 - name: SQL (Advanced)
   issuer: HackerRank
   date: 16 Oct 2025
   url: https://www.hackerrank.com/certificates/34e9a2c60faf
   image: /assets/img/certificates/34e9a2c60faf.jpg
+  image_full: /assets/img/certificates/34e9a2c60faf-full.jpg
 - name: SQL (Intermediate)
   issuer: HackerRank
   date: 15 Oct 2025
   url: https://www.hackerrank.com/certificates/20b13d2f155f
   image: /assets/img/certificates/20b13d2f155f.jpg
+  image_full: /assets/img/certificates/20b13d2f155f-full.jpg

@@ -69,7 +69,8 @@ the "open to remote roles" line.
 ## Certifications
 
 The Certifications section shows one card per entry in `_data/certifications.yml`: the certificate's image, its name,
-issuer and date. Each card opens the certificate's page on HackerRank in a new tab, where anyone can verify it.
+issuer and date. Clicking a card opens a larger view of the certificate with a "Verify on HackerRank" button, which
+opens its page on HackerRank, where anyone can verify it. Without JavaScript the card links to that page directly.
 
 | Certificate | Earned | Verify |
 |---|---|---|
@@ -78,17 +79,19 @@ issuer and date. Each card opens the certificate's page on HackerRank in a new t
 | SQL (Advanced) | 16 Oct 2025 | [34e9a2c60faf](https://www.hackerrank.com/certificates/34e9a2c60faf) |
 | SQL (Intermediate) | 15 Oct 2025 | [20b13d2f155f](https://www.hackerrank.com/certificates/20b13d2f155f) |
 
-To add one, fetch HackerRank's image of it, trim its white side margins and save it at 560 px wide (on macOS):
+To add one, fetch HackerRank's image of it, trim its white side margins, and save it full size for the larger view and
+at 560 px wide for the card (on macOS):
 
 ```bash
 id=<certificate id>
 curl -sL -o "/tmp/$id.jpg" "https://downloads.hackerrank.com/certificates/$id"
 sips --cropOffset 0 172 -c 600 804 "/tmp/$id.jpg" --out /tmp/crop.jpg
+sips -s format jpeg -s formatOptions 75 /tmp/crop.jpg --out "assets/img/certificates/$id-full.jpg"
 sips -Z 560 /tmp/crop.jpg --out /tmp/small.jpg
 sips -s format jpeg -s formatOptions 70 /tmp/small.jpg --out "assets/img/certificates/$id.jpg"
 ```
 
-Then add its `name`, `issuer`, `date`, `url` and `image` to `_data/certifications.yml`, and to the CV. The cards use
+Then add its `name`, `issuer`, `date`, `url`, `image` and `image_full` to `_data/certifications.yml`, and to the CV. The cards use
 images rather than HackerRank's `/certificates/iframe/<id>` embed, which loads HackerRank's whole page (cookie banner,
 navigation and trackers) instead of the certificate.
 
