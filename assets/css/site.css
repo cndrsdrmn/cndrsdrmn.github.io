@@ -202,16 +202,20 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0
 @media (min-width: 64rem) { .strips { display: block; } }
 @media (prefers-reduced-motion: reduce) { [data-parallax] { transform: none; } }
 
-/* macOS-style scrollbar for systems that do not have one (Windows, Linux).
-   Macs keep their native auto-hiding scrollbar; .sb is set by the script in the page head.
-   Like macOS, the thumb stays hidden until the page scrolls (.is-scrolling) or the pointer is on it.
-   Only for mouse/trackpad devices: touch screens already use thin overlay bars. */
-@media (pointer: fine) {
-  html.sb::-webkit-scrollbar, html.sb ::-webkit-scrollbar { width: 12px; height: 12px; }
-  html.sb::-webkit-scrollbar-track, html.sb ::-webkit-scrollbar-track,
-  html.sb::-webkit-scrollbar-corner, html.sb ::-webkit-scrollbar-corner { background: var(--bg); }
-  html.sb::-webkit-scrollbar-thumb, html.sb ::-webkit-scrollbar-thumb { min-height: 40px; border: 3px solid transparent; border-radius: 999px; background-color: transparent; background-clip: padding-box; }
-  html.sb.is-scrolling::-webkit-scrollbar-thumb, html.sb.is-scrolling ::-webkit-scrollbar-thumb { background-color: rgb(255 255 255 / .3); }
-  html.sb::-webkit-scrollbar-thumb:hover, html.sb ::-webkit-scrollbar-thumb:hover { background-color: rgb(255 255 255 / .48); }
-  @supports not selector(::-webkit-scrollbar) { html.sb { scrollbar-width: thin; scrollbar-color: transparent var(--bg); } html.sb.is-scrolling { scrollbar-color: rgb(255 255 255 / .3) var(--bg); } }
-}
+/* Scroll reveal, as on spn.biz.id. Without JS, html has no .js class and nothing is hidden. */
+.js .reveal { opacity: 0; translate: 0 24px; transition: opacity .6s ease, translate .6s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--d, 0) * 80ms); }
+.js .reveal.is-visible { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; translate: none; transition: none; } }
+
+/* On mouse and trackpad devices the native scrollbar is hidden and the script draws a macOS-style overlay
+   bar instead, on every system. html.osb is set in the head before the first paint, so the page never shifts
+   by a scrollbar's width; without JavaScript the native bar stays. */
+html.osb { scrollbar-width: none; }
+html.osb::-webkit-scrollbar { display: none; }
+.osb-track { position: fixed; top: 0; right: 0; bottom: 0; z-index: 40; width: 14px; opacity: 0; transition: opacity .6s ease, background-color .2s ease; }
+.osb-track.is-visible { opacity: 1; transition-duration: .1s; }
+/* Over the track the bar widens and gets a faint track, as on macOS. */
+.osb-track.is-active { background: rgb(127 127 127 / .12); }
+.osb-thumb { position: absolute; top: 0; right: 3px; width: 7px; border-radius: 999px; background: rgb(255 255 255 / .5); box-shadow: 0 0 0 1px rgb(0 0 0 / .4); transition: width .15s ease, right .15s ease; touch-action: none; }
+.osb-track.is-active .osb-thumb { right: 2px; width: 10px; }
+@media (prefers-reduced-motion: reduce) { .osb-track, .osb-thumb { transition: none; } }

@@ -51,10 +51,10 @@ layout: default
 
 <main id="main">
   <section class="wrap block" id="experience">
-    <h2>Experience</h2>
+    <h2 class="reveal">Experience</h2>
     <ol class="log">
       {% for j in site.data.experience %}
-      <li>
+      <li class="reveal">
         <p class="ts">{{ j.start }} → {{ j.end }}</p>
         <div>
           <h3>{{ j.role }} <span class="at">{% if j.company == "Independent" %}for {{ j.where | downcase }}{% else %}at {{ j.company }}{% endif %}</span></h3>
@@ -63,13 +63,13 @@ layout: default
       </li>
       {% endfor %}
     </ol>
-    <p class="edu"><b>B.Sc. Information Systems</b>, Universitas Komputer Indonesia <span class="ts">2012 → 2017</span></p>
+    <p class="edu reveal"><b>B.Sc. Information Systems</b>, Universitas Komputer Indonesia <span class="ts">2012 → 2017</span></p>
   </section>
 
   <section class="wrap block" id="projects">
-    <h2>Projects</h2>
+    <h2 class="reveal">Projects</h2>
     {% assign f = site.data.projects.featured %}
-    <article class="feat">
+    <article class="feat reveal">
       <div>
         <p class="ts">{{ f.status }}</p>
         <h3>{{ f.name }}</h3>
@@ -80,7 +80,7 @@ layout: default
     </article>
     <ul class="grid">
       {% for p in site.data.projects.others %}
-      <li>
+      <li class="reveal" style="--d: {{ forloop.index0 }}">
         {% if p.status %}<p class="grid__status">{{ p.status }}</p>{% endif %}
         <h3>{% if p.url %}<a href="{{ p.url }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
         <p>{{ p.summary }}</p>
@@ -93,10 +93,10 @@ layout: default
 
   {% if site.data.certifications %}
   <section class="wrap block" id="certifications">
-    <h2>Certifications</h2>
+    <h2 class="reveal">Certifications</h2>
     <ul class="certs">
       {% for c in site.data.certifications %}
-      <li>
+      <li class="reveal" style="--d: {{ forloop.index0 }}">
         <a href="{{ c.url }}" target="_blank" rel="noopener" class="certs__open" aria-haspopup="dialog" data-full="{{ c.image_full | relative_url }}" data-name="{{ c.name }}" data-meta="{{ c.issuer }}, {{ c.date }}" aria-label="{{ c.name }}, {{ c.issuer }} certificate, {{ c.date }}: view it">
           <img src="{{ c.image | relative_url }}" alt="" width="560" height="418" loading="lazy" decoding="async">
           <span class="certs__name">{{ c.name }}</span>
@@ -120,9 +120,9 @@ layout: default
   {% endif %}
 
   <section class="wrap block" id="skills">
-    <h2>Stack</h2>
+    <h2 class="reveal">Stack</h2>
     <dl class="stackdl">
-      {% for s in site.data.skills %}<div><dt>{{ s.group }}</dt><dd><ul class="badges">{% for i in s.items %}<li>{{ i }}</li>{% endfor %}</ul></dd></div>{% endfor %}
+      {% for s in site.data.skills %}<div class="reveal"><dt>{{ s.group }}</dt><dd><ul class="badges">{% for i in s.items %}<li>{{ i }}</li>{% endfor %}</ul></dd></div>{% endfor %}
     </dl>
   </section>
 </main>
@@ -170,6 +170,77 @@ layout: default
   </div>
 </footer>
 <script>
+  // Scroll reveal, as on spn.biz.id: .reveal elements fade up the first time they scroll into view.
+  // Without JavaScript html has no .js class, so nothing is hidden.
+  (() => {
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('is-visible')); return; }
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) { if (!e.isIntersecting) continue; e.target.classList.add('is-visible'); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
+    els.forEach((el) => io.observe(el));
+  })();
+  // A macOS-style overlay scrollbar, as on spn.biz.id: the same on every system with a mouse or trackpad.
+  // It takes no width, stays hidden until the page scrolls or the pointer is on it, can be dragged,
+  // and fades out a second after. Scrolling itself stays native; html.osb (set in the head) hides the native bar.
+  (() => {
+    const d = document.documentElement;
+    if (!d.classList.contains('osb')) return;
+    const HIDE_AFTER = 1000, PAD = 2, MIN_THUMB = 32;
+    const track = document.createElement('div');
+    track.className = 'osb-track';
+    track.setAttribute('aria-hidden', 'true');
+    const thumb = document.createElement('div');
+    thumb.className = 'osb-thumb';
+    track.append(thumb);
+    document.body.append(track);
+    let hideTimer, frame = 0, hovering = false, dragging = false, thumbH = 0, thumbTop = 0, startY = 0, startScroll = 0;
+    const scrollable = () => d.scrollHeight - innerHeight;
+    const measure = () => {
+      frame = 0;
+      const max = scrollable();
+      track.hidden = max <= 1;
+      if (max <= 1) return;
+      const room = innerHeight - PAD * 2;
+      thumbH = Math.max(MIN_THUMB, room * innerHeight / d.scrollHeight);
+      thumbTop = PAD + (room - thumbH) * Math.min(Math.max(scrollY, 0), max) / max;
+      thumb.style.height = thumbH + 'px';
+      thumb.style.transform = `translateY(${thumbTop}px)`;
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(measure); };
+    const paint = (visible) => { track.classList.toggle('is-visible', visible || dragging); track.classList.toggle('is-active', hovering || dragging); };
+    const show = () => {
+      paint(true);
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => { if (!hovering && !dragging) paint(false); }, HIDE_AFTER);
+    };
+    const to = (top) => scrollTo({ top, behavior: 'instant' });
+    addEventListener('scroll', () => { schedule(); show(); }, { passive: true });
+    addEventListener('resize', schedule, { passive: true });
+    new ResizeObserver(schedule).observe(document.body);
+    track.addEventListener('pointerenter', () => { hovering = true; measure(); show(); });
+    track.addEventListener('pointerleave', () => { hovering = false; show(); });
+    track.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || e.target !== track) return;
+      const page = innerHeight * 0.9;
+      to(scrollY + (e.clientY < thumbTop ? -page : page));
+    });
+    thumb.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      thumb.setPointerCapture(e.pointerId);
+      dragging = true; startY = e.clientY; startScroll = scrollY; paint(true);
+    });
+    thumb.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const travel = innerHeight - PAD * 2 - thumbH;
+      if (travel > 0) to(startScroll + (e.clientY - startY) * scrollable() / travel);
+    });
+    const up = (e) => { if (!dragging) return; thumb.releasePointerCapture(e.pointerId); dragging = false; show(); };
+    thumb.addEventListener('pointerup', up);
+    thumb.addEventListener('pointercancel', up);
+    measure();
+  })();
   // Scroll parallax for every element with a data-parallax speed (same rules as spn.biz.id):
   // first-screen elements rest at 0 at the top of the page and move by speed x scroll;
   // elements further down rest at 0 when they cross the middle of the viewport.
