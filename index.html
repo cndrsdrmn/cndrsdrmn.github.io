@@ -5,7 +5,7 @@ layout: default
 <header class="top" id="top">
   <div class="top__inner wrap">
   <a class="brand" tabindex="-1" aria-hidden="true" href="{{ '/' | relative_url }}">{{ a.name }}</a>
-  <nav aria-label="Sections"><a href="#experience">Work</a><a href="#projects">Projects</a><a href="#skills">Stack</a><a href="#contact">Contact</a><a class="cv" href="{{ a.cv | relative_url }}" download>Get CV</a></nav>
+  <nav aria-label="Sections"><a href="#experience">Work</a><a href="#projects">Projects</a>{% if site.data.certifications %}<a href="#certifications">Certifications</a>{% endif %}<a href="#skills">Stack</a><a href="#contact">Contact</a><a class="cv" href="{{ a.cv | relative_url }}" download>Get CV</a></nav>
   </div>
 </header>
 
