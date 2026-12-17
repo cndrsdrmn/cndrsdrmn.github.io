@@ -187,7 +187,8 @@ layout: default
     // The hero name scrolls up into the header, shrinking to the header's size on the way,
     // then hands over to the header's own link for the last stretch.
     document.documentElement.classList.add('morph');
-    let dist = 1, range = 1, scaleTo = 1, dx = 0, ticking = false;
+    const hero = document.querySelector('.hero');
+    let dist = 1, range = 1, scaleTo = 1, dx = 0, heroH = 1, ticking = false;
     const clamp = (v) => Math.min(1, Math.max(0, v));
     const update = () => {
       ticking = false;
@@ -199,6 +200,9 @@ layout: default
       name.style.opacity = String(1 - fade);
       brand.style.opacity = String(fade);
       top.style.setProperty('--p', p.toFixed(3));
+      const sy = Math.min(scrollY, heroH);
+      hero.style.setProperty('--sy', sy.toFixed(1));
+      hero.style.setProperty('--hp', (sy / heroH).toFixed(3));
       setBrand(p >= 1);
     };
     const measure = () => {
@@ -209,6 +213,7 @@ layout: default
       range = innerWidth < 640 ? dist * 1.15 : Math.max(dist * 1.8, 220);
       scaleTo = parseFloat(getComputedStyle(brand).fontSize) / parseFloat(getComputedStyle(name).fontSize);
       dx = br.left - nr.left;
+      heroH = Math.max(1, hero.offsetHeight);
       update();
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
