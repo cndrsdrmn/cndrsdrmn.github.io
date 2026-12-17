@@ -15,6 +15,7 @@
   <a href="#about">About</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#editing-the-content">Editing</a> ·
+  <a href="#certifications">Certifications</a> ·
   <a href="#running-it-locally">Running locally</a> ·
   <a href="#the-contact-form">Contact form</a> ·
   <a href="#license">License</a>
@@ -64,6 +65,32 @@ Most changes are in data files, not HTML:
 
 Each project's summary should stay within three lines on a phone. Set `open_to_work: false` in `_config.yml` to hide
 the "open to remote roles" line.
+
+## Certifications
+
+The Certifications section shows one card per entry in `_data/certifications.yml`: the certificate's image, its name,
+issuer and date. Each card opens the certificate's page on HackerRank in a new tab, where anyone can verify it.
+
+| Certificate | Earned | Verify |
+|---|---|---|
+| Software Engineer | 15 Oct 2025 | [527c974544ed](https://www.hackerrank.com/certificates/527c974544ed) |
+| REST API (Intermediate) | 15 Oct 2025 | [b4aa02e5f15c](https://www.hackerrank.com/certificates/b4aa02e5f15c) |
+| SQL (Advanced) | 16 Oct 2025 | [34e9a2c60faf](https://www.hackerrank.com/certificates/34e9a2c60faf) |
+| SQL (Intermediate) | 15 Oct 2025 | [20b13d2f155f](https://www.hackerrank.com/certificates/20b13d2f155f) |
+
+To add one, fetch HackerRank's image of it, trim its white side margins and save it at 560 px wide (on macOS):
+
+```bash
+id=<certificate id>
+curl -sL -o "/tmp/$id.jpg" "https://downloads.hackerrank.com/certificates/$id"
+sips --cropOffset 0 172 -c 600 804 "/tmp/$id.jpg" --out /tmp/crop.jpg
+sips -Z 560 /tmp/crop.jpg --out /tmp/small.jpg
+sips -s format jpeg -s formatOptions 70 /tmp/small.jpg --out "assets/img/certificates/$id.jpg"
+```
+
+Then add its `name`, `issuer`, `date`, `url` and `image` to `_data/certifications.yml`, and to the CV. The cards use
+images rather than HackerRank's `/certificates/iframe/<id>` embed, which loads HackerRank's whole page (cookie banner,
+navigation and trackers) instead of the certificate.
 
 ## Running it locally
 
